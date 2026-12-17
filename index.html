@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath fill='%234c9dff' d='M16 1 30 6v11c0 9-6 15-14 18C8 32 2 26 2 17V6Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='m9 18 5 5 10-11'/%3E%3C/svg%3E">
+<title>Bastion cyber defence</title>
+<meta name="description" content="Learn how cyber attacks work, practise stopping them and know what to do when one hits.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-index">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="scanline" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a class="nav-link" href="index.html" aria-current="page">Home</a><a class="nav-link" href="threats.html">Threats</a><a class="nav-link" href="defence.html">Defence</a><a class="nav-link" href="lab.html">Lab</a><a class="nav-link" href="arcade.html">Arcade</a><a class="nav-link nav-help" href="help.html">Get help</a></nav>
+    <div class="tools">
+      <a class="rank" href="defence.html" title="Your training progress"><span class="rank-ring"></span><span class="rank-text"><b id="rankName">Rookie</b><small id="rankXp">0 XP</small></span></a>
+      <button class="icon-btn" id="cmdBtn" title="Search (Ctrl+K)" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Light or dark theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg></button>
+      <button class="icon-btn" id="motionBtn" title="Play or pause animations" aria-label="Play or pause animations"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play fill" d="M8 5l11 7-11 7Z"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="boot" id="boot" hidden>
+  <svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg>
+  <div class="bar"><i></i></div>
+  <p>Raising shields. Click to skip.</p>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status" id="status"><i class="dot"></i><span id="statusText">Simulation running, shields up</span></div>
+      <h1>Every click is a <span class="glitch" data-text="front line.">front line.</span></h1>
+      <p class="lead">See how attacks really work, break them safely in the lab, and know exactly what to do when something goes wrong.</p>
+      <div class="row">
+        <a class="btn primary" href="threats.html">Explore the threats</a>
+        <a class="btn" href="arcade.html">Test your instincts</a>
+      </div>
+      <div class="tally">
+        <div><b id="tSent">0</b><span>attacks launched</span></div>
+        <div><b id="tBlocked" class="mint">0</b><span>blocked</span></div>
+        <div><b id="tHit" class="red">0</b><span>got through</span></div>
+      </div>
+    </div>
+    <div class="globe-box">
+      <canvas id="globe" role="img" aria-label="Rotating globe with simulated attacks being blocked by shields"></canvas>
+      <div class="globe-bar">
+        <button class="btn small safe" id="shieldBtn" aria-pressed="true">Shields on. Click to drop them</button>
+        <span class="fine">A simulation, not live traffic. Drag to spin.</span>
+      </div>
+      <ul class="feed" id="feed" aria-label="Simulated event log"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-reveal>The risk, in real numbers</h2>
+    <p class="lead" data-reveal>Each figure comes from a published report. Follow the link under it to check.</p>
+    <div class="grid g3">
+      <article class="card stat" data-reveal>
+        <div class="num red" data-count="31" data-post="%">31%</div>
+        <div class="meter"><i style="--w:31%"></i></div>
+        <p>of data breaches began with attackers exploiting a software flaw, now the most common way in.</p>
+        <a href="https://www.verizon.com/about/news/breach-industry-wide-dbir-finds" target="_blank" rel="noopener">Verizon DBIR 2026</a>
+      </article>
+      <article class="card stat" data-reveal>
+        <div class="num red" data-count="48" data-post="%">48%</div>
+        <div class="meter"><i style="--w:48%"></i></div>
+        <p>of data breaches involved ransomware.</p>
+        <a href="https://socradar.io/blog/verizon-2026-dbir-10-takeaways/" target="_blank" rel="noopener">Verizon DBIR 2026, via SOCRadar</a>
+      </article>
+      <article class="card stat" data-reveal>
+        <div class="num amber" data-count="62" data-post="%">62%</div>
+        <div class="meter"><i style="--w:62%;background:var(--amber)"></i></div>
+        <p>of breaches involved a human action, such as clicking, sharing or misconfiguring.</p>
+        <a href="https://www.securityweek.com/verizon-dbir-2026-vulnerability-exploitation-overtakes-credential-theft-as-top-breach-vector/amp/" target="_blank" rel="noopener">Verizon DBIR 2026, via SecurityWeek</a>
+      </article>
+      <article class="card stat" data-reveal>
+        <div class="num blue" data-count="4.99" data-pre="$" data-post="M">$4.99M</div>
+        <p>average global cost of a single data breach to an organisation, a record high.</p>
+        <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener">IBM Cost of a Data Breach 2026</a>
+      </article>
+      <article class="card stat" data-reveal>
+        <div class="num blue" data-count="20.9" data-pre="$" data-post="B">$20.9B</div>
+        <p>in cybercrime losses reported to the FBI during 2025.</p>
+        <a href="https://www.securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025/amp/" target="_blank" rel="noopener">FBI IC3 2025, via SecurityWeek</a>
+      </article>
+      <article class="card stat" data-reveal>
+        <div class="num mint" data-count="29.44" data-post=" lakh">29.44 lakh</div>
+        <p>cyber incidents handled in India by CERT-In during 2025.</p>
+        <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026123764501.pdf" target="_blank" rel="noopener">Press Information Bureau, Jan 2026</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>How an attack unfolds, and where you can stop it</h2>
+    <p class="lead">Scroll through the five links of a typical attack. Break any one of them and the attacker fails.</p>
+    <div class="row" style="margin-bottom:20px"><button class="chip" id="guardBtn" aria-pressed="false">Show the defences</button></div>
+    <div class="chain">
+      <div class="chain-visual">
+        <svg viewBox="0 0 520 440" role="img" aria-label="Attack path from attacker to your data">
+          <path class="link" data-l="0" d="M80 80 H260"/>
+          <path class="link" data-l="1" d="M260 80 H440"/>
+          <path class="link" data-l="2" d="M440 80 C440 210 440 220 440 340"/>
+          <path class="link" data-l="3" d="M440 340 H260"/>
+          <path class="link" data-l="4" d="M260 340 H80"/>
+          <g class="n" data-n="0" transform="translate(80 80)"><circle class="n-circle" r="42"/><path class="n-icon" d="M-16 6a16 18 0 0 1 32 0v8h-32Z M-7 3h1 M6 3h1 M-10-8 0-20l10 12"/><text class="n-label" y="66">Attacker</text></g>
+          <g class="n" data-n="1" transform="translate(260 80)"><circle class="n-circle" r="42"/><path class="n-icon" d="M-18-12h36v24h-36Z M-18-12 0 3l18-15"/><text class="n-label" y="66">Message</text></g>
+          <g class="n" data-n="2" transform="translate(440 80)"><circle class="n-circle" r="42"/><path class="n-icon" d="M-17-14h34v22h-34Z M-23 15h46"/><text class="n-label" y="66">Your device</text></g>
+          <g class="n" data-n="3" transform="translate(440 340)"><circle class="n-circle" r="42"/><path class="n-icon" d="M0-18a8 8 0 1 0 .1 0 M-15 17c2-22 28-22 30 0"/><text class="n-label" y="66">Your account</text></g>
+          <g class="n" data-n="4" transform="translate(260 340)"><circle class="n-circle" r="42"/><path class="n-icon" d="M-15-12c0-8 30-8 30 0s-30 8-30 0v24c0 8 30 8 30 0v-24 M-15 0c0 8 30 8 30 0"/><text class="n-label" y="66">Your data</text></g>
+          <g class="n" data-n="5" transform="translate(80 340)"><circle class="n-circle" r="42"/><path class="n-icon" d="M-14-2h28v18h-28Z M-8-2v-6a8 8 0 0 1 16 0v6"/><text class="n-label" y="66">Ransom</text></g>
+          <g transform="translate(170 80)"><path class="guard" fill="var(--blue)" d="M0-20 17-13V0c0 10-7 17-17 21C-10 17-17 10-17 0v-13Z"/></g>
+          <g transform="translate(350 80)"><path class="guard" fill="var(--blue)" d="M0-20 17-13V0c0 10-7 17-17 21C-10 17-17 10-17 0v-13Z"/></g>
+          <g transform="translate(440 210)"><path class="guard" fill="var(--blue)" d="M0-20 17-13V0c0 10-7 17-17 21C-10 17-17 10-17 0v-13Z"/></g>
+          <g transform="translate(350 340)"><path class="guard" fill="var(--blue)" d="M0-20 17-13V0c0 10-7 17-17 21C-10 17-17 10-17 0v-13Z"/></g>
+          <g transform="translate(170 340)"><path class="guard" fill="var(--blue)" d="M0-20 17-13V0c0 10-7 17-17 21C-10 17-17 10-17 0v-13Z"/></g>
+          <g class="packet" id="packet" style="transform:translate(80px,80px)"><circle class="pulse" r="9" fill="var(--red)"/><circle r="9" fill="var(--red)"/></g>
+        </svg>
+      </div>
+      <div>
+        <div class="chain-step on" data-s="0"><h3>1. Research</h3><p>The attacker collects what is public about you: your school or job, your friends, your phone number, the apps you use.</p><p class="fix"><b class="blue">Stop it:</b> lock down your profiles and share less. A stranger with no details writes a weak message.</p></div>
+        <div class="chain-step" data-s="1"><h3>2. The message</h3><p>"Your account will be blocked today." It arrives by SMS, email, call or chat, and it is built to make you rush.</p><p class="fix"><b class="blue">Stop it:</b> pause. Open the official app or type the address yourself instead of tapping the link.</p></div>
+        <div class="chain-step" data-s="2"><h3>3. The break-in</h3><p>You enter a password on a copy page, install a file, or an old unpatched app is attacked directly.</p><p class="fix"><b class="blue">Stop it:</b> turn on automatic updates and install apps only from official stores.</p></div>
+        <div class="chain-step" data-s="3"><h3>4. Account takeover</h3><p>The stolen password is used to sign in. If you reused it, several accounts fall at once.</p><p class="fix"><b class="blue">Stop it:</b> use a passkey or a second login step, and a different password for each site.</p></div>
+        <div class="chain-step" data-s="4"><h3>5. Theft or lock-up</h3><p>Money moves, photos and files are copied, or everything is encrypted and a ransom is demanded.</p><p class="fix"><b class="blue">Stop it:</b> keep an offline backup, switch on transaction alerts, and report fast. In India call 1930 for money fraud.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-reveal>Choose your mission</h2>
+    <div class="grid g3">
+      <a class="card" href="threats.html" data-reveal><svg class="ico red" viewBox="0 0 48 48"><path pathLength="100" d="M24 6 44 40H4Z"/><path d="M24 19v10M24 34v.5"/></svg><h3>Threat atlas</h3><p>Nine attacks, each replayed step by step with animated diagrams.</p></a>
+      <a class="card" href="defence.html" data-reveal><svg class="ico" viewBox="0 0 48 48"><path pathLength="100" d="M24 4 41 11v12c0 11-7 18-17 21C14 41 7 34 7 23V11Z"/><path d="m16 24 6 6 11-12"/></svg><h3>Defence builder</h3><p>Turn your habits into a five-layer wall, then attack it and watch.</p></a>
+      <a class="card" href="lab.html" data-reveal><svg class="ico mint" viewBox="0 0 48 48"><path pathLength="100" d="M18 5h12M20 5v13L9 39c-1 2 0 4 3 4h24c3 0 4-2 3-4L28 18V5"/><path d="M15 30h18"/></svg><h3>Cyber lab</h3><p>Real hashing and AES encryption, a password analyser, a link inspector and a terminal.</p></a>
+      <a class="card" href="arcade.html" data-reveal><svg class="ico amber" viewBox="0 0 48 48"><path pathLength="100" d="M14 15h20c8 0 12 20 6 22-4 1-7-7-10-7H18c-3 0-6 8-10 7-6-2-2-22 6-22Z"/><path d="M15 21v8M11 25h8M32 22v.5M36 27v.5"/></svg><h3>Arcade</h3><p>Spot scams, defend a server and earn a certificate.</p></a>
+      <a class="card" href="help.html" data-reveal><svg class="ico red" viewBox="0 0 48 48"><circle pathLength="100" cx="24" cy="24" r="19"/><path d="M24 14v13M24 33v.5"/></svg><h3>Get help now</h3><p>Money gone or account hacked? The first hour, laid out for you.</p></a>
+      <button class="card" id="searchCard" data-reveal><svg class="ico mint" viewBox="0 0 48 48"><circle pathLength="100" cx="21" cy="21" r="13"/><path d="m31 31 11 11"/></svg><h3>Search everything</h3><p>Press Ctrl+K on any page to jump to a threat, tool or game.</p></button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><div class="brand"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></div><p>Learn the attack. Build the wall.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="threats.html">Threats</a><a href="defence.html">Defence</a><a href="lab.html">Lab</a><a href="arcade.html">Arcade</a><a href="help.html">Get help</a></nav>
+    <p class="fine">Educational project. Simulations and example scams are fictional. Nothing you type into the tools is sent anywhere.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="cmd" class="cmd" aria-label="Search the site">
+  <input id="cmdInput" type="text" placeholder="Jump to a page, threat or tool" autocomplete="off" spellcheck="false" aria-label="Search">
+  <ul id="cmdList"></ul>
+  <p class="fine">Use arrow keys and Enter. Press Esc to close.</p>
+</dialog>
+<script src="assets/core.js"></script>
+<script src="assets/land.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

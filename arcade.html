@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath fill='%234c9dff' d='M16 1 30 6v11c0 9-6 15-14 18C8 32 2 26 2 17V6Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='m9 18 5 5 10-11'/%3E%3C/svg%3E">
+<title>Cyber arcade | Bastion</title>
+<meta name="description" content="Spot the scam, defend the server and earn a certificate.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-arcade">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="scanline" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="threats.html">Threats</a><a class="nav-link" href="defence.html">Defence</a><a class="nav-link" href="lab.html">Lab</a><a class="nav-link" href="arcade.html" aria-current="page">Arcade</a><a class="nav-link nav-help" href="help.html">Get help</a></nav>
+    <div class="tools">
+      <a class="rank" href="defence.html" title="Your training progress"><span class="rank-ring"></span><span class="rank-text"><b id="rankName">Rookie</b><small id="rankXp">0 XP</small></span></a>
+      <button class="icon-btn" id="cmdBtn" title="Search (Ctrl+K)" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Light or dark theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg></button>
+      <button class="icon-btn" id="motionBtn" title="Play or pause animations" aria-label="Play or pause animations"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play fill" d="M8 5l11 7-11 7Z"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="wrap page-head">
+  <h1>Cyber arcade</h1>
+  <p class="lead">Three games that train the reflexes that matter. All messages, companies and addresses here are invented.</p>
+</header>
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="chip" role="tab" data-t="inbox" aria-selected="true">Phish or real</button>
+      <button class="chip" role="tab" data-t="firewall" aria-selected="false">Firewall defender</button>
+      <button class="chip" role="tab" data-t="quiz" aria-selected="false">Quiz and certificate</button>
+    </div>
+
+    <div class="panel game" data-p="inbox">
+      <div class="hud"><span>Message <b id="mNum">1</b> of 8</span><span>Score <b id="mScore">0</b></span><span>Streak <b id="mStreak">0</b></span></div>
+      <div id="mArea"></div>
+    </div>
+
+    <div class="panel game" data-p="firewall" hidden>
+      <div class="hud"><span>Score <b id="fScore">0</b></span><span>Server health <b id="fLives" class="mint">♥♥♥</b></span><span>Best <b id="fBest">0</b></span><label><input type="checkbox" id="fHint" checked> Colour hints</label></div>
+      <div class="stage-wrap">
+        <canvas id="defender" role="img" aria-label="Game: tap malicious packets before they reach the server"></canvas>
+        <div class="overlay" id="fOver">
+          <h2 id="fTitle">Firewall defender</h2>
+          <p id="fText">Packets fly toward your server. Tap the malicious ones to block them. Let normal traffic through.</p>
+          <button class="btn primary" id="fStart">Start defending</button>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:10px">Turn colour hints off for the hard mode: you have to read each packet. Keyboard: press Space to block the leading packet.</p>
+    </div>
+
+    <div class="panel game" data-p="quiz" hidden>
+      <div id="qArea"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><div class="brand"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></div><p>Learn the attack. Build the wall.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="threats.html">Threats</a><a href="defence.html">Defence</a><a href="lab.html">Lab</a><a href="arcade.html">Arcade</a><a href="help.html">Get help</a></nav>
+    <p class="fine">Educational project. Simulations and example scams are fictional. Nothing you type into the tools is sent anywhere.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="cmd" class="cmd" aria-label="Search the site">
+  <input id="cmdInput" type="text" placeholder="Jump to a page, threat or tool" autocomplete="off" spellcheck="false" aria-label="Search">
+  <ul id="cmdList"></ul>
+  <p class="fine">Use arrow keys and Enter. Press Esc to close.</p>
+</dialog>
+<script src="assets/core.js"></script>
+<script src="assets/arcade.js"></script>
+</body>
+</html>

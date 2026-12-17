@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath fill='%234c9dff' d='M16 1 30 6v11c0 9-6 15-14 18C8 32 2 26 2 17V6Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='m9 18 5 5 10-11'/%3E%3C/svg%3E">
+<title>Cyber lab | Bastion</title>
+<meta name="description" content="Password analyser, hashing, AES encryption, link inspector and a training terminal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="scanline" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="threats.html">Threats</a><a class="nav-link" href="defence.html">Defence</a><a class="nav-link" href="lab.html" aria-current="page">Lab</a><a class="nav-link" href="arcade.html">Arcade</a><a class="nav-link nav-help" href="help.html">Get help</a></nav>
+    <div class="tools">
+      <a class="rank" href="defence.html" title="Your training progress"><span class="rank-ring"></span><span class="rank-text"><b id="rankName">Rookie</b><small id="rankXp">0 XP</small></span></a>
+      <button class="icon-btn" id="cmdBtn" title="Search (Ctrl+K)" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Light or dark theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg></button>
+      <button class="icon-btn" id="motionBtn" title="Play or pause animations" aria-label="Play or pause animations"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play fill" d="M8 5l11 7-11 7Z"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="wrap page-head">
+  <h1>Cyber lab</h1>
+  <p class="lead">Working tools that run entirely in your browser. Nothing you type here leaves your device. Use made-up passwords anyway, it is a good habit.</p>
+</header>
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="chip" role="tab" data-t="password" aria-selected="true">Password analyser</button>
+      <button class="chip" role="tab" data-t="hash" aria-selected="false">Hash visualiser</button>
+      <button class="chip" role="tab" data-t="encrypt" aria-selected="false">Encryption</button>
+      <button class="chip" role="tab" data-t="link" aria-selected="false">Link inspector</button>
+      <button class="chip" role="tab" data-t="terminal" aria-selected="false">Terminal</button>
+    </div>
+
+    <div class="panel game" data-p="password">
+      <h2>How long would your password last?</h2>
+      <label class="lbl" for="pw">Try a password (not a real one)</label>
+      <div class="row" style="flex-wrap:nowrap"><input class="field mono" id="pw" type="text" autocomplete="off" spellcheck="false" value="Priya@2008"><button class="btn small" id="pwShow">Hide</button></div>
+      <div class="segs" id="segs"></div>
+      <h3 id="pwWord"></h3>
+      <div class="facts">
+        <div><b id="pwTime"></b><span>to crack, offline at 10 billion guesses a second</span></div>
+        <div><b id="pwBits"></b><span>estimated bits of strength</span></div>
+        <div><b id="pwLen"></b><span>characters</span></div>
+      </div>
+      <ul class="flags" id="pwTips"></ul>
+      <h3>Make a strong one</h3>
+      <div class="row"><button class="btn primary small" id="genPhrase">Six-word passphrase</button><button class="btn small" id="genRandom">16 random characters</button></div>
+      <div class="output" id="genOut" style="margin-top:12px">Press a button. Words are picked by your browser's secure random generator.</div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="genCopy" disabled>Copy</button><button class="btn small" id="genTest" disabled>Analyse it</button></div>
+    </div>
+
+    <div class="panel game" data-p="hash" hidden>
+      <h2>Fingerprint any text with SHA-256</h2>
+      <p>A hash turns any input into 64 characters. Change one letter and about half of the 256 bits flip. Hashes let systems check data without storing the original.</p>
+      <label class="lbl" for="hashIn">Text to hash</label>
+      <textarea class="field" id="hashIn">Attack at dawn</textarea>
+      <div class="hashgrid" id="hashGrid" aria-hidden="true"></div>
+      <div class="output" id="hashOut"></div>
+      <p id="hashDiff" style="margin-top:12px">Edit the text and watch the grid change.</p>
+      <p class="fine">Real password storage uses slow, salted functions such as Argon2 or bcrypt, not plain SHA-256.</p>
+    </div>
+
+    <div class="panel game" data-p="encrypt" hidden>
+      <h2>Then and now: two kinds of encryption</h2>
+      <div class="grid g2">
+        <div>
+          <h3>Caesar cipher, about 2,000 years old</h3>
+          <svg class="wheel" viewBox="0 0 300 300" id="wheel" aria-hidden="true"></svg>
+          <label class="lbl" for="shift">Shift: <span id="shiftVal">3</span></label>
+          <input type="range" id="shift" min="0" max="25" value="3">
+          <label class="lbl" for="caesarIn">Message</label>
+          <input class="field" id="caesarIn" value="Meet me at the old fort">
+          <label class="lbl">Scrambled</label>
+          <div class="output" id="caesarOut"></div>
+          <button class="btn small danger" id="brute" style="margin-top:10px">Crack it by trying all shifts</button>
+          <div class="output" id="bruteOut" hidden style="margin-top:10px;max-height:200px;overflow:auto"></div>
+        </div>
+        <div>
+          <h3>AES-256-GCM, used on the web today</h3>
+          <label class="lbl" for="aesMsg">Secret message</label>
+          <textarea class="field" id="aesMsg">The vault code is 4721</textarea>
+          <label class="lbl" for="aesKey">Passphrase</label>
+          <input class="field" id="aesKey" value="correct horse battery staple">
+          <div class="row" style="margin-top:12px"><button class="btn small primary" id="aesEnc">Encrypt</button><button class="btn small" id="aesDec" disabled>Decrypt</button><button class="btn small danger" id="aesTamper" disabled>Tamper with it</button></div>
+          <label class="lbl">Ciphertext</label>
+          <div class="output" id="aesOut">Encrypt to see the scrambled bytes.</div>
+          <p id="aesStatus" style="margin-top:12px" aria-live="polite"></p>
+          <p class="fine">This is real encryption from your browser's Web Crypto engine, with a fresh salt and nonce each time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel game" data-p="link" hidden>
+      <h2>Read a link before you tap it</h2>
+      <p>The part highlighted in green is who you are really visiting.</p>
+      <label class="lbl" for="urlIn">Paste a link</label>
+      <input class="field mono" id="urlIn" spellcheck="false" autocomplete="off" value="http://nimbusbank.com.secure-verify.example/kyc?otp=1">
+      <div class="row" style="margin-top:10px" id="samples"></div>
+      <p class="url-parts" id="urlParts" style="margin-top:18px"></p>
+      <h3 id="urlVerdict"></h3>
+      <ul class="flags" id="urlFlags"></ul>
+      <p class="fine">These are pattern checks, not a virus scan. The page never opens the link, and a clean result does not prove a site is safe. Sample addresses are made up.</p>
+    </div>
+
+    <div class="panel" data-p="terminal" hidden>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>bastion training shell (simulated)</span></div>
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+        <form class="term-line" id="termForm"><label for="termIn" class="mono" style="color:#41dfae">student@bastion:~$</label><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+      </div>
+      <div class="row" style="margin-top:12px" id="termQuick"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><div class="brand"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></div><p>Learn the attack. Build the wall.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="threats.html">Threats</a><a href="defence.html">Defence</a><a href="lab.html">Lab</a><a href="arcade.html">Arcade</a><a href="help.html">Get help</a></nav>
+    <p class="fine">Educational project. Simulations and example scams are fictional. Nothing you type into the tools is sent anywhere.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="cmd" class="cmd" aria-label="Search the site">
+  <input id="cmdInput" type="text" placeholder="Jump to a page, threat or tool" autocomplete="off" spellcheck="false" aria-label="Search">
+  <ul id="cmdList"></ul>
+  <p class="fine">Use arrow keys and Enter. Press Esc to close.</p>
+</dialog>
+<script src="assets/core.js"></script>
+<script src="assets/words.js"></script>
+<script src="assets/lab.js"></script>
+</body>
+</html>

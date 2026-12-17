@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath fill='%234c9dff' d='M16 1 30 6v11c0 9-6 15-14 18C8 32 2 26 2 17V6Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='m9 18 5 5 10-11'/%3E%3C/svg%3E">
+<title>Get help now | Bastion</title>
+<meta name="description" content="Hacked or scammed? Who to call and what to do in the first hour.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-help">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="scanline" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="threats.html">Threats</a><a class="nav-link" href="defence.html">Defence</a><a class="nav-link" href="lab.html">Lab</a><a class="nav-link" href="arcade.html">Arcade</a><a class="nav-link nav-help" href="help.html" aria-current="page">Get help</a></nav>
+    <div class="tools">
+      <a class="rank" href="defence.html" title="Your training progress"><span class="rank-ring"></span><span class="rank-text"><b id="rankName">Rookie</b><small id="rankXp">0 XP</small></span></a>
+      <button class="icon-btn" id="cmdBtn" title="Search (Ctrl+K)" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Light or dark theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg></button>
+      <button class="icon-btn" id="motionBtn" title="Play or pause animations" aria-label="Play or pause animations"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play fill" d="M8 5l11 7-11 7Z"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="wrap page-head">
+  <h1>Hacked or scammed?</h1>
+  <p class="lead">Take a breath. It happens to careful people too. What you do in the next hour makes the biggest difference.</p>
+</header>
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sos">
+      <a class="call" href="tel:1930" aria-label="Call 1930"><span>Call</span><b>1930</b></a>
+      <div>
+        <h2>Money gone? Call 1930 now.</h2>
+        <p>India's cyber fraud helpline. Quick reporting gives banks a chance to freeze the money before it moves again. Then file the complaint at the national portal.</p>
+        <div class="row">
+          <a class="btn danger" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Open cybercrime.gov.in</a>
+          <span class="mono">1930</span><button class="btn small" data-copy="1930">Copy number</button>
+        </div>
+        <p class="fine" style="margin:14px 0 0">Outside India, contact your bank and your national cybercrime reporting service (in the US, ic3.gov).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>What happened to you?</h2>
+    <p>Pick one to get your checklist.</p>
+    <div class="grid g3" id="cases"></div>
+    <div class="game" id="planBox" hidden style="margin-top:22px">
+      <h3 id="planTitle"></h3>
+      <p class="fine" id="planCount"></p>
+      <ol class="todo" id="plan"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap wall">
+    <div>
+      <h2 data-reveal>The first hour</h2>
+      <ol class="timeline">
+        <li data-reveal><b>1</b><h3>Stop the bleeding</h3><p>End the call, stop paying, disconnect the affected device from the internet.</p></li>
+        <li data-reveal><b>2</b><h3>Tell your bank</h3><p>Block cards and UPI. Use the number on your card or the bank's official app, never one from the suspicious message.</p></li>
+        <li data-reveal><b>3</b><h3>Report it</h3><p>Call 1930 for money fraud. File at cybercrime.gov.in and keep the acknowledgement number.</p></li>
+        <li data-reveal><b>4</b><h3>Keep the evidence</h3><p>Screenshots, numbers, links, transaction IDs and times. Do not delete the chat.</p></li>
+        <li data-reveal><b>5</b><h3>Lock the doors</h3><p>From a clean device, change your email password first, then banking, then everything that reused it.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2 data-reveal>Other places that help</h2>
+      <div class="card" data-reveal style="margin-bottom:14px"><h3>Fraud calls and lost phones</h3><p>Sanchar Saathi, from the Department of Telecommunications, takes reports of suspicious calls and messages and can block a lost or stolen handset.</p><p><a href="https://www.sancharsaathi.gov.in/" target="_blank" rel="noopener">sancharsaathi.gov.in</a></p></div>
+      <div class="card" data-reveal style="margin-bottom:14px"><h3>Attacks on a website or organisation</h3><p>Report incidents to CERT-In, India's national cyber incident response team.</p><p class="row"><span class="mono">incident@cert-in.org.in</span><button class="btn small" data-copy="incident@cert-in.org.in">Copy address</button></p></div>
+      <div class="card" data-reveal><h3>Immediate danger</h3><p>If anyone is threatening your safety, call 112. If someone is blackmailing you with images, do not pay. Save the messages, report them, and tell an adult or friend you trust today.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Draft your complaint</h2>
+    <p>Fill what you know. You get a clear summary to paste into the portal or hand to your bank. Nothing is sent from this page.</p>
+    <form class="game" id="cForm">
+      <div class="form">
+        <div><label class="lbl" for="cName">Your name</label><input class="field" id="cName" autocomplete="off"></div>
+        <div><label class="lbl" for="cWhen">Date and time it happened</label><input class="field" id="cWhen" type="datetime-local"></div>
+        <div><label class="lbl" for="cAmount">Amount lost in rupees, if any</label><input class="field" id="cAmount" inputmode="numeric" autocomplete="off"></div>
+        <div><label class="lbl" for="cTxn">Transaction or UTR number</label><input class="field" id="cTxn" autocomplete="off"></div>
+        <div class="full"><label class="lbl" for="cFrom">Suspect's number, link, email or UPI ID</label><input class="field" id="cFrom" autocomplete="off"></div>
+        <div class="full"><label class="lbl" for="cStory">What happened, in your own words</label><textarea class="field" id="cStory"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" type="submit">Create my summary</button></div>
+      <div id="cResult" hidden>
+        <label class="lbl">Your summary</label>
+        <div class="output" id="cOut"></div>
+        <div class="row" style="margin-top:10px"><button class="btn small" type="button" id="cCopy">Copy summary</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><div class="brand"><svg class="logo-mark" viewBox="0 0 32 36" aria-hidden="true"><path class="logo-shield" pathLength="100" d="M16 2 29 7v10c0 8.500-5.500 14.200-13 17C8.500 31.200 3 25.500 3 17V7Z"/><path class="logo-tick" pathLength="100" d="m10 18 4.200 4.200L23 13"/></svg><span>BASTION</span></div><p>Learn the attack. Build the wall.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="threats.html">Threats</a><a href="defence.html">Defence</a><a href="lab.html">Lab</a><a href="arcade.html">Arcade</a><a href="help.html">Get help</a></nav>
+    <p class="fine">Educational project. Simulations and example scams are fictional. Nothing you type into the tools is sent anywhere.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="cmd" class="cmd" aria-label="Search the site">
+  <input id="cmdInput" type="text" placeholder="Jump to a page, threat or tool" autocomplete="off" spellcheck="false" aria-label="Search">
+  <ul id="cmdList"></ul>
+  <p class="fine">Use arrow keys and Enter. Press Esc to close.</p>
+</dialog>
+<script src="assets/core.js"></script>
+<script src="assets/help.js"></script>
+</body>
+</html>
